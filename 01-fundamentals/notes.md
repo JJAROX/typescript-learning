@@ -21,3 +21,23 @@
 
 - Dane z `JSON.parse` / API a typy w TypeScript (przykład pułapki z `+` i `*`):
   JSON.parse zwraca typ any, który moze narobić duzo szkód. No i musimy zawsze patrzeć czy przez przypadek nie przekazujemy stringa tam gdzie nie powinniśmy. Przykład: 50 + "15" = 5015, "abc" \* 2 = NaN
+
+## Lekcja 2: Zmienne, typy podstawowe, Type Inference i const vs let
+
+### Definicje i zasady
+
+- Typy prymitywne w TS (dlaczego małą literą zamiast wielką):
+  Poniewaz małe stosujemy do definicji typów a duze do konwersji dany z typem any na np: Number(...) i do obiektow
+- Type inference — kiedy ufać kompilatorowi, a kiedy pisać typ jawnie (3 przypadki):
+  Ufamy gdy mamy przypisane dane do zmiennych. Jawnie przypisujemy przy tworzeniu funkcji, przy zmiennych niezdefiniowanych oraz trzecim głównym zastosowaniem jawnych typów jest narzucenie sztywnego kontraktu (np. na zwracany typ funkcji lub kształt obiektu). Przy const obj = { role: "admin" } zapisz precyzyjniej, że obj jest stałą referencją, ale samo pole role wewnątrz obiektu można modyfikować, dlatego TS wnioskuje szeroki typ string, a nie "admin".
+- `const` vs `let` przy prymitywach i przy obiektach (referencja vs kopia przez `{ ...obj }`):
+  let przy prymitywach od razu pozwala zdefiniowac przy przypisanej zmiennej typ, const zaś przypisuje typ jako wartość zmiennej. Kopia czyli {...obj} pozwala na skopiowanie danych ale nie manipulowaniu nimi w głownym źródle.
+- Różnica we wnioskowaniu typów między `let x = "admin"`, `const y = "admin"` i `const obj = { role: "admin" }`:
+  W sumie to tak jak powyzej a w ostatnim przykładzie przypisujemy stała zmiennej role defnicując jej typ jako string
+
+### Typowe błędy, na które uważać
+
+- Deklaracja `let x;` bez typu i bez wartości:
+  Później będziemy mogli przypisać jakikolwiek typ do tej zmiennej a tego nie chcemy
+- Konwersja napisu `"false"` / `"true"` z JSON na `boolean` (pułapka z `Boolean("false")` oraz `=== true` vs `=== "true"`):
+  Gdy otrzymujemy dane np: z API to musimy przypisać ich wartość z uzyciem === "true" gdyz Boolean("false") zwraca true (każdy niepusty tekst jest truthy), a porównanie "true" === true zwraca false (bo === sprawdza też typ, a JSON podał napis, nie boolean).
